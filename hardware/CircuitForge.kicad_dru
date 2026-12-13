@@ -1,0 +1,16 @@
+(version 1)
+
+# Pistas de alimentacao mais largas (o router/editor usa o valor "opt")
+(rule "Power tracks"
+   (condition "A.NetName == '+3.3V' || A.NetName == 'GND' || A.NetName == 'Net-(U2-EN)'")
+   (constraint track_width (min 0.2mm) (opt 0.4mm)))
+
+# O footprint de biblioteca do USB4105 tem pads a 0.19mm dos furos NPTH (normal neste conector)
+(rule "USB-C NPTH"
+   (condition "A.Parent == 'J1' && B.Parent == 'J1'")
+   (constraint hole_clearance (min 0.15mm)))
+
+# RP2040 (QFN-56, passo 0.4mm): pads de 0.2mm deixam so 0.2mm de folga;
+# 0.15mm permite sair dos pads com pista de 0.2mm (JLCPCB/PCBWay fazem 0.1mm)
+(rule "Clearance global 0.15"
+   (constraint clearance (min 0.15mm)))
